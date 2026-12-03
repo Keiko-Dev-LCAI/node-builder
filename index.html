@@ -137,6 +137,57 @@
 
   /* NAV BUTTONS */
   .step-nav { display: flex; gap: 12px; margin-top: 32px; align-items: center; }
+
+  /* ALL STEP PAGES — full width, no scrolling on wide screens (2026-12-03) */
+  @media (min-width: 1100px) {
+    .main:has(.step.active) { padding-top: 14px; padding-bottom: 14px; }
+    .step.active:not(#step-0) { max-width: none; margin: 0; column-gap: 14px; columns: 3; }
+    .step.active:not(#step-0) > * { break-inside: avoid; margin-top: 0; margin-bottom: 12px; }
+    .step.active:not(#step-0) > .step-header,
+    .step.active:not(#step-0) > .step-nav,
+    .step.active:not(#step-0) > .fit-tabs { column-span: all; }
+    .step.active:not(#step-0) .step-header { margin-bottom: 10px; }
+    .step.active:not(#step-0) .step-title { font-size: 24px; margin-bottom: 4px; }
+    .step.active:not(#step-0) .step-desc { font-size: 14px; line-height: 1.5; }
+    .step.active:not(#step-0) .step-nav { margin-top: 4px; }
+    .step.active:not(#step-0) .card { padding: 14px 16px; }
+    .step.active:not(#step-0) .code-block, .step.active:not(#step-0) .callout { break-inside: avoid; }
+    .step.active .health-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .step.fit-cols-4 { columns: 4 !important; }
+    /* tabbed mode for long pages: one section at a time, picked from a tab row */
+    /* footer links sit in the top bar so pages never scroll */
+    .site-foot { position: fixed; top: 0; right: 230px; height: 56px; display: flex; align-items: center; gap: 18px; z-index: 300; }
+    .site-foot > div { padding: 0 !important; border: 0 !important; opacity: 0.8 !important; font-size: 12px !important; }
+    .site-foot a { font-size: 12px !important; }
+    /* compact code blocks on step pages */
+    .step.active:not(#step-0) .code-block { margin-bottom: 8px; }
+    .step.active:not(#step-0) .code-header { padding: 3px 10px; }
+    .step.active:not(#step-0) .copy-btn { padding: 2px 10px; }
+    .step.active:not(#step-0) .code-content { padding: 8px 12px; }
+    .step.active:not(#step-0) .code-content pre { font-size: 12px; line-height: 1.5; }
+    .step.active:not(#step-0) .card p, .step.active:not(#step-0) .callout { line-height: 1.45; }
+    .step.active:not(#step-0) .callout { padding: 10px 12px; margin-bottom: 8px; }
+    .fit-pager { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; color: var(--muted); }
+    .fit-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .fit-tab { background: rgba(0,212,255,0.06); border: 1px solid rgba(0,212,255,0.25); color: var(--text); border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; font-family: inherit; }
+    .fit-tab.on { background: var(--cyan); color: #000; font-weight: 700; border-color: var(--cyan); }
+    .step.active.fit-tabbed { columns: auto !important; display: grid !important; grid-template-columns: 250px minmax(0,1fr); column-gap: 16px; align-items: start; }
+    .step.fit-tabbed > .step-header, .step.fit-tabbed > .step-nav { grid-column: 1 / -1; }
+    .step.fit-tabbed > .fit-tabs { grid-column: 1; grid-row: 2 / span 30; flex-direction: column; flex-wrap: nowrap; margin: 0; }
+    .step.fit-tabbed > .fit-tabs { gap: 4px; }
+    .step.fit-tabbed > .fit-tabs .fit-tab { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 5px 10px; font-size: 12px; }
+    .step.fit-tabbed > .fit-panel.on { grid-column: 2; grid-row: 2; }
+    .step.fit-tabbed > .step-nav { grid-row: 40; }
+    .step.active:not(#step-0) pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .step.fit-tabbed > .fit-panel { display: none; }
+    .step.fit-tabbed > .fit-panel.on { display: block; columns: 2; column-gap: 18px; }
+    .step.fit-tabbed > .fit-panel.on.fit-wide { columns: 3; }
+    .step.fit-tabbed > .fit-panel.on.fit-xwide { columns: 4; }
+    .step.fit-tabbed > .fit-panel.on.fit-xwide > *:not(.code-block):not(.callout) { break-inside: auto; }
+    .step.fit-tabbed > .fit-panel.on.health-grid { display: grid; columns: auto; }
+    .step.fit-tabbed > .fit-panel.on > *, .step.fit-tabbed > .fit-panel.on .code-block { break-inside: avoid; }
+    .step.fit-tabbed > .fit-panel.on > .card-title { column-span: all; }
+  }
   .btn { padding: 12px 24px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; font-family: inherit; }
   .btn-primary { background: var(--cyan); color: #000; }
   .btn-primary:hover { background: #00b8e0; }
@@ -1761,12 +1812,101 @@ journalctl -u lightchain-worker -f</pre></div>
     const pct = (currentStep / totalSteps) * 100;
     document.getElementById('progress').style.width = pct + '%';
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    requestAnimationFrame(() => fitStep(n));
     if (n === 12 && sessionStorage.getItem('orcanode_auto_compare')) {
       sessionStorage.removeItem('orcanode_auto_compare');
       setTimeout(() => { if (typeof runNodeCompare === 'function') runNodeCompare(); }, 450);
     }
   }
 
+
+  // Fit every step page on one screen on wide displays (2026-12-03)
+  function fitStep(n) {
+    const s = document.getElementById('step-' + n);
+    if (!s || n === 0 || innerWidth < 1100) return;
+    const room = () => innerHeight - s.getBoundingClientRect().top - 46;
+    if (s.dataset.fit === 'tabbed') { return; }
+    s.classList.remove('fit-cols-4');
+    if (s.scrollHeight <= room() && s.getBoundingClientRect().height <= room()) return;
+    s.classList.add('fit-cols-4');
+    if (s.getBoundingClientRect().height <= room()) return;
+    s.classList.remove('fit-cols-4');
+    // Tabbed mode: header, a row of tabs, one section at a time, nav.
+    s.querySelectorAll(':scope > .health-grid').forEach(g => { [...g.children].reverse().forEach(it => g.after(it)); g.style.display = 'none'; g.classList.add('fit-emptied'); });
+    // the page's own jump-chip row is replaced by the tab row
+    [...s.children].forEach(c => { if (!c.className && c.querySelectorAll('a, button').length >= 3 && c.getBoundingClientRect().height < 200) { c.style.display = 'none'; c.classList.add('fit-emptied'); } });
+    const kids = [...s.children].filter(c => !c.classList.contains('step-header') && !c.classList.contains('step-nav') && !c.classList.contains('fit-emptied'));
+    const bar = document.createElement('div'); bar.className = 'fit-tabs';
+    kids.forEach((c, i) => {
+      c.classList.add('fit-panel');
+      const tEl = c.querySelector('.card-title, .health-title, strong, h3');
+      let label = (tEl ? tEl.innerText : c.innerText).split('\n')[0].trim();
+      if (label.length > 42) label = label.slice(0, 40) + '…';
+      const b = document.createElement('button'); b.className = 'fit-tab'; b.type = 'button'; b.textContent = label || ('Part ' + (i + 1));
+      b.onclick = () => { kids.forEach(k => k.classList.remove('on')); bar.querySelectorAll('.fit-tab').forEach(x => x.classList.remove('on')); c.classList.add('on'); b.classList.add('on'); widen(c); };
+      bar.appendChild(b);
+    });
+    const header = s.querySelector('.step-header');
+    (header ? header.after(bar) : s.prepend(bar));
+    s.classList.add('fit-tabbed'); s.dataset.fit = 'tabbed';
+    function widen(c) {
+      const sb = () => s.getBoundingClientRect().bottom;
+      const lim = innerHeight - 54;
+      // find the element that actually holds the content, then try 1-4 columns on it
+      let target = c;
+      for (let d = 0; d < 3; d++) {
+        const h = target.getBoundingClientRect().height;
+        const big = [...target.children].find(k => k.tagName === 'DIV' && !k.classList.contains('code-block') && k.getBoundingClientRect().height > h * 0.7);
+        if (!big) break; target = big;
+      }
+      if (c.dataset.paged) return;
+      c.style.columns = (c === target) ? '' : '1';
+      target.querySelectorAll(':scope > *').forEach(k => { k.style.breakInside = 'avoid'; });
+      const disp = getComputedStyle(target).display;
+      const useGrid = disp === 'flex' || disp === 'grid';
+      // columns flow top-to-bottom, so numbered steps keep their reading order
+      if (useGrid && !target.classList.contains('health-grid')) { target.style.display = 'block'; [...target.children].forEach(k => { k.style.marginBottom = '10px'; }); }
+      const apply = n => {
+        if (target.classList.contains('health-grid')) { target.style.gridTemplateColumns = 'repeat(' + n + ', minmax(0,1fr))'; return; }
+        target.style.columns = String(n); target.style.columnGap = '16px';
+      };
+      // fewest columns that fit; if none fit, the shortest
+      const pick = () => { let best = 1, bb = Infinity; for (const n of [1, 2, 3, 4]) { apply(n); const b = sb(); if (b <= lim) { best = n; bb = -1; break; } if (b < bb - 2) { bb = b; best = n; } } apply(best); };
+      pick();
+      if (sb() <= lim) return;
+      // long command blocks flow into side-by-side columns (Copy still copies the whole command)
+      const pres = [...c.querySelectorAll('pre')].filter(pr => pr.textContent.split('\n').length >= 8).sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height);
+      for (const pre of pres) {
+        for (const n of [2, 3]) { pre.style.columns = String(n); pre.style.columnGap = '28px'; pre.style.columnRule = '1px solid rgba(0,212,255,0.15)'; if (sb() <= lim) break; }
+        if (sb() <= lim) break;
+      }
+      pick();
+      if (sb() <= lim) return;
+      // last resort: split the section into parts with a small pager, so nothing scrolls
+      const items = [...target.children];
+      if (items.length < 2) return;
+      const pager = document.createElement('div'); pager.className = 'fit-pager';
+      c.prepend(pager);
+      pager.innerHTML = '<button type="button" class="fit-tab">◀</button><span></span><button type="button" class="fit-tab">▶</button>';
+      items.forEach(x => x.style.display = 'none');
+      const pages = []; let page = [];
+      for (const x of items) {
+        x.style.display = '';
+        if (sb() > lim && page.length) { page.forEach(y => y.style.display = 'none'); pages.push(page); page = [x]; }
+        else page.push(x);
+      }
+      pages.push(page);
+      let cur = 0;
+      const show = i => { cur = i; items.forEach(x => x.style.display = 'none'); pages[i].forEach(x => x.style.display = ''); pager.querySelector('span').textContent = 'Part ' + (i + 1) + ' of ' + pages.length; };
+      const [prevB, , nextB] = pager.children;
+      prevB.onclick = () => show((cur - 1 + pages.length) % pages.length);
+      nextB.onclick = () => show((cur + 1) % pages.length);
+      show(0);
+      c.dataset.paged = '1';
+    }
+    bar.querySelector('.fit-tab').click();
+  }
+  addEventListener('resize', () => fitStep(currentStep));
   function next() { if (currentStep < totalSteps) goTo(currentStep + 1); }
   function prev() { if (currentStep > 0) goTo(currentStep - 1); }
 
@@ -2447,6 +2587,7 @@ echo "$PASS passed, $FAIL failed"
     </div>
   </div>
 </div>
+<div class="site-foot">
 <div style="text-align:center;padding:16px 0 24px;font-size:12px;">
   <a href="#" onclick="document.getElementById('orca-terms-overlay').style.display='flex';return false;" style="color:#2a4a5f;text-decoration:none;">📋 Terms &amp; Disclaimer</a>
 </div>
@@ -2459,6 +2600,7 @@ echo "$PASS passed, $FAIL failed"
 <div style="text-align:center;padding:6px 16px 12px;font-size:13px;opacity:0.65;"><a href="https://x.com/KeikoDevLCAI" target="_blank" rel="noopener" style="color:#9b7fe8;text-decoration:none;font-weight:600;">𝕏 @KeikoDevLCAI</a></div>
 <!-- dev contact footer -->
 <div style="text-align:center;padding:8px 16px 16px;font-size:13px;opacity:0.5;">Questions or ideas? <a href="https://orcamail.ai" target="_blank" rel="noopener" style="color:#6c47ff;font-weight:600;text-decoration:none;">Contact Developer via OrcaMail &#x1F42C;</a></div>
+</div><!-- /site-foot -->
 <div id="_dctoast" style="display:none;position:fixed;bottom:24px;right:24px;background:#6c47ff;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;z-index:9999;box-shadow:0 2px 16px rgba(0,0,0,.4);">Wallet copied! Opening OrcaMail&#x2026;</div>
 
 </body>
