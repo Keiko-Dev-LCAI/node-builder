@@ -275,6 +275,21 @@
   }
   .welcome-steps { font-size: 13px; color: var(--muted); margin: 0 0 12px; line-height: 1.6; }
   .welcome-start { background: linear-gradient(135deg,#00ff88,#00d4ff); color: #000; border: none; border-radius: 10px; padding: 14px 30px; font-weight: 800; font-size: 17px; cursor: pointer; box-shadow: 0 4px 20px rgba(0,212,255,0.35); }
+  /* NODE CHECK entry points (2026-12-03) */
+  .nc-statwrap #networkStats { margin-bottom: 10px !important; }
+  .nc-welcome { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 14px; row-gap: 2px; width: 100%; background: rgba(91,75,255,0.16); border: 1px solid #5B4BFF; border-radius: 10px; padding: 9px 16px; cursor: pointer; font-family: inherit; text-align: center; color: var(--text); box-shadow: 0 2px 14px rgba(91,75,255,0.25); transition: all 0.15s; }
+  .nc-welcome:hover { background: rgba(91,75,255,0.26); transform: translateY(-1px); }
+  .nc-welcome-t { font-size: 14px; font-weight: 800; color: #b9b0ff; }
+  .nc-welcome-s { font-size: 12px; color: var(--muted); line-height: 1.35; }
+  .nc-topbtn { background: #5B4BFF; color: #fff; border: none; border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; white-space: nowrap; box-shadow: 0 2px 10px rgba(91,75,255,0.4); }
+  .nc-topbtn:hover { background: #6d5fff; }
+  .nc-ts1 { display: flex; align-items: center; gap: 14px; margin-top: 10px; background: rgba(91,75,255,0.12); border: 1px solid #5B4BFF; border-radius: 12px; padding: 10px 14px; }
+  .nc-ts1-num { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: #5B4BFF; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .nc-ts1-body { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .nc-ts1-body strong { color: var(--text); font-size: 15px; }
+  .nc-ts1-btn { margin-left: auto; flex-shrink: 0; background: #5B4BFF; color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .nc-ts1-btn:hover { background: #6d5fff; }
+  .nc-ts-manual { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: none; }
   .tip-pill { background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.2); border-radius: 10px; padding: 12px 14px; font-size: 13px; display: flex; gap: 10px; align-items: flex-start; }
   .tip-pill-icon { font-size: 20px; flex-shrink: 0; }
 
@@ -294,7 +309,44 @@
   .keiko-android-install a { display:inline-block; background:#00d4ff; color:#000; font-weight:800; font-size:15px; padding:10px 18px; border-radius:10px; text-decoration:none; }
   .keiko-android-install a:hover { opacity:0.9; }
   .keiko-android-install p { margin-top:6px; font-size:12px; opacity:0.65; }
-  </style>
+    /* NODE CHECK (step 17) — 2026-12-03 */
+  .nc-note { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin-top: 6px; }
+  .nc-note code { color: var(--cyan); }
+  .nc-area { width: 100%; height: 190px; resize: vertical; background: var(--code-bg); color: #c8d4f0; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-family: 'Fira Code','Courier New',monospace; font-size: 12px; line-height: 1.45; }
+  .nc-area-sm { height: 54px; }
+  .nc-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .nc-btns .btn, .nc-row .btn { padding: 7px 14px; font-size: 13px; }
+  .nc-row { display: flex; gap: 8px; }
+  .nc-input { flex: 1; min-width: 0; background: var(--code-bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-family: 'Fira Code','Courier New',monospace; font-size: 12px; }
+  .nc-summary { font-weight: 600; font-size: 12px; margin-left: 8px; }
+  .nc-score { display: flex; flex-direction: column; gap: 4px; }
+  .nc-score.many { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-auto-flow: row dense; gap: 4px 6px; align-items: start; }
+  .nc-score.many > .nc-note, .nc-score.many > .nc-greens, .nc-score.many > .nc-item.open { grid-column: 1 / -1; }
+  .nc-item { border-radius: 8px; padding: 4px 10px; border: 1px solid var(--border); background: var(--bg3); font-size: 13px; line-height: 1.4; }
+  .nc-item b { font-weight: 700; }
+  .nc-item .nc-val { color: var(--muted); font-family: 'Fira Code','Courier New',monospace; font-size: 11.5px; margin-left: 6px; overflow-wrap: anywhere; }
+  .nc-item { cursor: pointer; }
+  .nc-item .nc-fix { color: var(--text); font-size: 12.5px; margin-top: 2px; display: none; }
+  .nc-item.open .nc-fix { display: block; }
+  .nc-item.red { border-color: rgba(255,82,82,0.45); background: rgba(255,82,82,0.08); }
+  .nc-item.red b { color: var(--red); }
+  .nc-item.amber { border-color: rgba(255,152,0,0.45); background: rgba(255,152,0,0.08); }
+  .nc-item.amber b { color: var(--orange); }
+  .nc-greens { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+  .nc-chip { font-size: 11.5px; padding: 3px 8px; border-radius: 12px; background: rgba(0,230,118,0.08); border: 1px solid rgba(0,230,118,0.3); color: var(--green); }
+  .nc-chip span { color: var(--muted); margin-left: 4px; }
+  .nc-chain { font-size: 13px; line-height: 1.5; margin-top: 6px; }
+  .nc-chain .ok { color: var(--green); } .nc-chain .bad { color: var(--red); } .nc-chain .warn { color: var(--orange); }
+  .nc-diff { font-size: 12.5px; line-height: 1.45; margin-top: 6px; }
+  .nc-diff .nc-dk { color: var(--muted); font-family: 'Fira Code','Courier New',monospace; font-size: 11.5px; }
+  @media (min-width: 1100px) {
+    #step-17.active { columns: auto !important; display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr); column-gap: 14px; align-items: start; }
+    #step-17.active > .step-header, #step-17.active > .step-nav { grid-column: 1 / -1; }
+    #step-17 .nc-col > .card { margin-bottom: 12px; }
+  }
+
+.ts-lessons{display:flex;flex-direction:column;gap:8px}.ts-l{background:rgba(0,0,0,0.2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;break-inside:avoid}.ts-l-s{font-weight:700;color:var(--cyan);margin-bottom:3px}.ts-l-c,.ts-l-f{color:var(--muted)}.ts-l b{color:var(--text,#fff)}
+</style>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#22c55e">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -334,6 +386,7 @@
     <div style="border-top:1px solid var(--border);margin:8px 0"></div>
     <div class="sidebar-item" onclick="goTo(14)" id="nav-14"><div class="step-num">❓</div>Beginner's FAQ</div>
     <div class="sidebar-item" onclick="goTo(15)" id="nav-15"><div class="step-num">🔧</div>Troubleshoot</div>
+    <div class="sidebar-item" onclick="goTo(17)" id="nav-17"><div class="step-num">🩺</div>Node Check</div>
     <div class="sidebar-section">Installer</div>
     <div class="sidebar-item" onclick="goTo(16)" id="nav-16"><div class="step-num">R</div>Official Rails</div>
   </div>
@@ -352,7 +405,8 @@
         <button class="welcome-start" onclick="next()">Start here: Step 1, Hardware →</button>
       </div>
 
-      <!-- LIVE NETWORK STATS BAR -->
+      <!-- LIVE NETWORK STATS BAR + NODE CHECK BANNER -->
+      <div class="nc-statwrap">
       <div id="networkStats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(0,212,255,0.15);border:1px solid rgba(0,212,255,0.2);border-radius:12px;overflow:hidden;margin-bottom:20px">
         <div class="stat-cell" style="background:rgba(10,20,35,0.9);padding:14px 16px;text-align:center">
           <div id="statWorkers" style="font-size:22px;font-weight:800;color:var(--cyan)">—</div>
@@ -370,6 +424,8 @@
           <div id="statEarned" style="font-size:22px;font-weight:800;color:#ffd700">—</div>
           <div style="font-size:12px;color:var(--muted);margin-top:2px">LCAI Paid to Workers</div>
         </div>
+      </div>
+      <button class="nc-welcome" type="button" onclick="goTo(17)"><span class="nc-welcome-t">🩺 Node acting up? Run Node Check →</span><span class="nc-welcome-s">Paste one report, get a red/amber/green diagnosis with fixes. Nothing leaves your browser.</span></button>
       </div>
 
       <!-- REWARD ESTIMATOR -->
@@ -393,15 +449,9 @@
       </div>
 
       <div class="card" style="border-color:rgba(0,255,136,0.35);background:rgba(0,255,136,0.04);margin-bottom:20px">
-        <div class="card-title">🎯 Already running a node? Compare it in one click</div>
-        <p style="color:var(--muted);font-size:14px;margin-bottom:14px;line-height:1.7">The one-click compare used a June 2026 gateway profile. It is not a current sortition check, and this site does not run it. Use the troubleshooting cards. Nothing you type is uploaded.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-          <button onclick="goToCompare()" style="background:linear-gradient(135deg,#00ff88,#00d4ff);color:#000;border:none;border-radius:8px;padding:12px 28px;font-weight:800;font-size:15px;cursor:pointer">
-            Compare with Reference Node →
-          </button>
-          <a href="compare.html" style="color:var(--cyan);font-size:13px;text-decoration:none;border:1px solid rgba(0,212,255,0.35);border-radius:8px;padding:10px 16px">Shareable compare link</a>
-        </div>
-        <div style="color:var(--muted);font-size:12px;margin-top:10px">The public site does not run the checker. <a href="compare.html" style="color:var(--cyan)">compare.html</a> explains that. Manual checks stay on this page.</div>
+        <div class="card-title">🩺 Already running a node? Check it in a minute</div>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:14px;line-height:1.7">Run one command, paste the report, and Node Check scores Docker, GPU, Ollama, your worker and your on-chain status, with a fix for anything wrong. Nothing you paste leaves your browser.</p>
+        <button onclick="goTo(17)" style="background:linear-gradient(135deg,#00ff88,#00d4ff);color:#000;border:none;border-radius:8px;padding:12px 28px;font-weight:800;font-size:15px;cursor:pointer">Open Node Check →</button>
       </div>
 
       <div class="card" style="border-color:rgba(0,212,255,0.35);background:rgba(0,212,255,0.04);margin-bottom:20px">
@@ -1060,7 +1110,12 @@ cast balance "$WORKER_ADDR" --rpc-url "$RPC_URL" \
       </div>
 
       <!-- NODE COMPARE PANEL -->
-      <div class="card" style="border-color:rgba(0,255,136,0.4);background:rgba(0,255,136,0.05);margin-bottom:24px" id="nodeCompareCard">
+      <div class="card" style="border-color:rgba(0,255,136,0.4);background:rgba(0,255,136,0.05);margin-bottom:24px">
+        <div class="card-title">🩺 Fastest way to check your node: Node Check</div>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:12px;line-height:1.7">One command, one paste, and you get a red/amber/green scorecard with fixes. Nothing leaves your browser. The manual checks below still work.</p>
+        <button onclick="goTo(17)" style="background:linear-gradient(135deg,#00ff88,#00d4ff);color:#000;border:none;border-radius:8px;padding:10px 24px;font-weight:800;font-size:14px;cursor:pointer">Open Node Check →</button>
+      </div>
+      <div class="card" style="display:none!important;border-color:rgba(0,255,136,0.4);background:rgba(0,255,136,0.05);margin-bottom:24px" id="nodeCompareCard" hidden>
         <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
           <span>🎯 Compare with Reference Node</span>
           <span id="compareBadge" style="font-size:12px;color:var(--muted);font-weight:400">One button · differences only</span>
@@ -1174,6 +1229,7 @@ cast call $AI_CONFIG_ADDRESS "getSuspensionThreshold()(uint256)" --rpc-url $RPC_
 
       <div class="step-nav">
         <button class="btn btn-ghost" onclick="prev()">← Back</button>
+        <button class="btn btn-ghost" onclick="goTo(17)">🩺 Node Check</button>
         <button class="btn btn-primary" onclick="next()">Resources & Links →</button>
         <span class="step-counter">Step 12 of 13</span>
       </div>
@@ -1205,7 +1261,7 @@ cast call $AI_CONFIG_ADDRESS "getSuspensionThreshold()(uint256)" --rpc-url $RPC_
       <div class="card">
         <div class="card-title">GitHub — Official Repos</div>
         <div class="links-grid">
-          <a href="https://github.com/lightchain-protocol/lightchain-worker-toolkit" target="_blank" class="link-card"><div class="link-card-label">GitHub</div><div class="link-card-title">Worker Toolkit</div><div class="link-card-url">lightchain-worker-toolkit</div></a>
+          <a href="https://github.com/lightchain-protocol/lightchain-worker-toolkit" target="_blank" class="link-card"><div class="link-card-label">GitHub</div><div class="link-card-title">Worker Toolkit (reference only)</div><div class="link-card-url" style="color:var(--orange)">Do not run the old toolkit installer — it deletes a container named lightchain-worker.</div></a>
           <a href="https://github.com/lightchain-protocol/lcai-smart-contract" target="_blank" class="link-card"><div class="link-card-label">GitHub</div><div class="link-card-title">Smart Contracts</div><div class="link-card-url">lcai-smart-contract</div></a>
           <a href="https://github.com/lightchain-protocol/chain-node" target="_blank" class="link-card"><div class="link-card-label">GitHub</div><div class="link-card-title">Chain Node</div><div class="link-card-url">chain-node</div></a>
           <a href="https://github.com/lightchain-protocol/lcai-dApp-hub" target="_blank" class="link-card"><div class="link-card-label">GitHub</div><div class="link-card-title">dApp Hub</div><div class="link-card-url">lcai-dApp-hub</div></a>
@@ -1356,7 +1412,13 @@ cast call $AI_CONFIG_ADDRESS "getSuspensionThreshold()(uint256)" --rpc-url $RPC_
       <div class="step-header">
         <div class="step-phase">Support</div>
         <div class="step-title">Troubleshooting</div>
-        <div class="step-desc">Already running a node and something's wrong? Find your symptom below.</div>
+        <div class="step-desc">Already running a node and something's wrong? Start with Node Check — it finds most problems in a minute.</div>
+        <div class="nc-ts1">
+          <div class="nc-ts1-num">1</div>
+          <div class="nc-ts1-body"><strong>Step 1: Run Node Check</strong><span>It checks Docker, GPU, Ollama, your worker and your on-chain status, and tells you exactly what to fix.</span></div>
+          <button class="nc-ts1-btn" type="button" onclick="goTo(17)">🩺 Open Node Check →</button>
+        </div>
+        <div class="nc-ts-manual">Still stuck? Manual checks — pick your symptom:</div>
       </div>
 
       <!-- SYMPTOM NAV -->
@@ -1370,6 +1432,7 @@ cast call $AI_CONFIG_ADDRESS "getSuspensionThreshold()(uint256)" --rpc-url $RPC_
         <a href="#ts-emergency" style="background:var(--cyan);border:1px solid var(--cyan);border-radius:20px;padding:7px 14px;color:#000;text-decoration:none;font-size:13px;font-weight:700">🚨 Emergency restart</a>
         <a href="#ts-deregbug" style="background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:7px 14px;color:var(--muted);text-decoration:none;font-size:13px">🔴 Status stuck as "deregistered"</a>
         <a href="#ts-stuck" style="background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:7px 14px;color:var(--muted);text-decoration:none;font-size:13px">⏱ Stuck acknowledged job</a>
+        
         <a href="#ts-gemmabug" style="background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:7px 14px;color:var(--muted);text-decoration:none;font-size:13px">✅ gemma4:e2b is allowed</a>
       </div>
 
@@ -1430,7 +1493,7 @@ curl -s -X POST -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","me
 
           <div style="background:rgba(0,0,0,0.2);border:1px solid var(--border);border-radius:10px;padding:14px">
             <div style="font-weight:700;margin-bottom:6px;color:var(--cyan)">④ Are you visible on the worker explorer?</div>
-            <p style="color:var(--muted);font-size:13px">Check <a href="https://workers.lightchain.ai" target="_blank" style="color:var(--cyan)">workers.lightchain.ai</a> and search your worker address. If your node shows as "offline" or "suspended", that's the real problem — not a config issue.</p>
+            <p style="color:var(--muted);font-size:13px">Check <a href="https://workers.lightchain.ai" target="_blank" style="color:var(--cyan)">workers.lightchain.ai</a> and search your worker address. The "offline" label there can be wrong. On a live node the site said offline while the chain showed it registered, staked, and taking jobs. Trust the chain: registered, staked 50,000+, not suspended, and its in-flight count (Node Check reads these).</p>
           </div>
 
           <div style="background:rgba(0,0,0,0.2);border:1px solid var(--border);border-radius:10px;padding:14px">
@@ -1581,7 +1644,7 @@ curl http://localhost:11434/api/tags | python3 -m json.tool</pre></div></div>
         <div style="display:flex;flex-direction:column;gap:10px">
           <div style="background:rgba(0,0,0,0.2);border:1px solid var(--border);border-radius:10px;padding:12px">
             <div style="font-weight:700;margin-bottom:4px;color:var(--cyan)">How to confirm you are actually registered</div>
-            <p style="color:var(--muted);font-size:13px;margin-bottom:8px">Check <a href="https://workers.lightchain.ai" target="_blank" style="color:var(--cyan)">workers.lightchain.ai</a> and search your worker address. The explorer reads on-chain state directly — if it shows you as active with your stake intact, you are registered. Ignore the API status.</p>
+            <p style="color:var(--muted);font-size:13px;margin-bottom:8px">Check <a href="https://workers.lightchain.ai" target="_blank" style="color:var(--cyan)">workers.lightchain.ai</a> and search your worker address. Its labels can lag or be wrong too. The chain is the truth: read isWorkerRegistered and getWorkerStake with cast, or paste your report into Node Check, which reads them for you. Ignore the API and website status.</p>
           </div>
           <div style="background:rgba(0,0,0,0.2);border:1px solid var(--border);border-radius:10px;padding:12px">
             <div style="font-weight:700;margin-bottom:4px;color:var(--cyan)">What to do</div>
@@ -1601,8 +1664,35 @@ curl http://localhost:11434/api/tags | python3 -m json.tool</pre></div></div>
       <div class="card" id="ts-stuck" style="margin-top:20px">
         <div class="card-title">Stuck job — acknowledged, and a restart did not finish it</div>
         <p style="color:var(--muted);line-height:1.8">Restarting the container does not complete a job the chain still has as acknowledged. An answer that is only hidden thinking, with no visible text, is a failed job. Do not paste that hidden thinking into the answer. A dispute compares the visible answer.</p>
-        <p style="color:var(--muted);line-height:1.8;margin-top:10px">Three endings, none of which is a container restart. The worker account can call abandonJob while the job is submitted or acknowledged. That refunds the payer, records a reputation timeout, and does not slash or add an offense. It is not a subcommand in the worker CLI. settleStuckJob is the documented no-fault path once the 120 second deadline plus 48 hours have passed. Keepers send it. claimTimeout records an offense. With slash rates at 0 it moves no LCAI, and it is the call to avoid when you only want the slot back.</p>
-        <p style="color:var(--muted);line-height:1.8;margin-top:10px">The history page is not the chain. Since 26 Oct 2026 the indexer has stored timed-out jobs as acknowledged, so a closed job can still look pending. Read the chain before you treat that row as open.</p>
+        <p style="color:var(--muted);line-height:1.8;margin-top:10px">The documented path is to wait. A keeper sends settleStuckJob about 48 hours after the job's deadline, and the job closes with no fault. <strong style="color:var(--red)">Never call claimTimeout</strong> — it records an offense against the worker.</p>
+        <p style="color:var(--muted);line-height:1.8;margin-top:10px;font-size:13px"><b>Advanced, only if you know what you're doing:</b> the worker account can call abandonJob while the job is submitted or acknowledged. It refunds the payer and records one reputation timeout, with no slash and no offense. It is not in the worker CLI. Never abandon a job that was actually answered.</p>
+        <p style="color:var(--muted);line-height:1.8;margin-top:10px">Pending on the website is not the same as open. Since 26 Oct 2026 the indexer has stored timed-out jobs as acknowledged, so a closed job can still look pending. Check the chain's in-flight count for your worker, not the website's Pending list.</p>
+      </div>
+
+      <div class="card" id="ts-lessons" style="margin-top:20px;border-color:rgba(0,255,136,0.35)">
+        <div class="card-title">📒 Lessons from a live node — symptom, why, fix</div>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:12px">Real problems seen running a mainnet worker, and what actually fixed them. Several of these also show up in Node Check.</p>
+        <div class="ts-lessons">
+          <div class="ts-l"><div class="ts-l-s">Log says <code>whole generation arrived as thinking</code> and the job fails</div><div class="ts-l-c"><b>Why:</b> Thinking models (like <code>qwen3-vl:8b</code>) can spend the whole output budget reasoning and return no visible answer. <code>think=false</code> does not switch that off.</div><div class="ts-l-f"><b>Fix:</b> Expect some of these if you serve a thinking model. Never paste the hidden thinking into the answer — the disputer re-runs ~5% of jobs and a copied reasoning dump fails its 60% match. An empty answer is a failed job, and raising the context does not fix it. The stuck job closes when the keeper's <code>settleStuckJob</code> runs, about 48 h after the deadline. If you can't watch the node, leave thinking models out of <code>SUPPORTED_MODELS</code>.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Jobs pile up as <b>Acknowledged</b> and new work stops</div><div class="ts-l-c"><b>Why:</b> Each failed answer sits Acknowledged for up to ~48 h. Around 100 stuck jobs in flight, the chain stops giving the node work.</div><div class="ts-l-f"><b>Fix:</b> A container restart does <b>not</b> clear them. The documented path is the keeper's <code>settleStuckJob</code>, about 48 h after each deadline. Never call <code>claimTimeout</code> — it records an offense. Advanced: the worker account can <code>abandonJob</code> (refund + one timeout, no slash). Check the chain's in-flight count, not the website's Pending list.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Node skipped for a while, container looks healthy; log shows <code>eligibleNow check failed</code></div><div class="ts-l-c"><b>Why:</b> The eligibility check timed out talking to the public RPC, so the node sat out that draw.</div><div class="ts-l-f"><b>Fix:</b> Not a container problem — don't recreate it. Check your connection and the RPC speed in Node Check. It usually clears on its own.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Log shows <code>deadline guard: inference window clamped</code> or a job aborted before inference</div><div class="ts-l-c"><b>Why:</b> The job reached the node with little time left, or the model was slow to load.</div><div class="ts-l-f"><b>Fix:</b> A few a day is normal. If it's frequent: keep one model loaded and warm (<code>OLLAMA_MAX_LOADED_MODELS=1</code>, <code>OLLAMA_KEEP_ALIVE=5m</code>) and keep other apps off the GPU.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Log shows <code>cannot settle before its on-chain deadline</code> (answer already delivered)</div><div class="ts-l-c"><b>Why:</b> The answer went out but the completion landed too late for the on-chain deadline, so the job stays Acknowledged.</div><div class="ts-l-f"><b>Fix:</b> Don't restart the container for it. It closes with the keeper's <code>settleStuckJob</code> about 48 h after the deadline (advanced: <code>abandonJob</code>). Keep one model loaded and other apps off the GPU so answers land inside the 120-second limit.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Log shows <code>nonce too low</code>; a job was answered but still shows Acknowledged</div><div class="ts-l-c"><b>Why:</b> Two transactions from the worker account raced. This may happen when you send your own transactions from the worker wallet while it runs.</div><div class="ts-l-f"><b>Fix:</b> One <code>nonce too low</code> line is not a dead node; the worker resends. Only repeated ones matter. Don't send manual transactions from the worker wallet while it works, and don't abandon a job that was actually answered.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Changed the env file, restarted, nothing changed</div><div class="ts-l-c"><b>Why:</b> <code>docker restart</code> keeps the old settings. The env file is only read when the container is created.</div><div class="ts-l-f"><b>Fix:</b> Recreate it while idle: <code>docker rm</code> the container and run the same <code>docker run</code> again with the same image.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Out of VRAM, model unloads, or jobs time out on a 12 GB card</div><div class="ts-l-c"><b>Why:</b> Bigger models, two models loaded at once, or another GPU app (ComfyUI, games) push the model off the card.</div><div class="ts-l-f"><b>Fix:</b> Serve small models only (<code>llama3-8b</code>, <code>gemma4:e2b</code>). Set <code>OLLAMA_MAX_LOADED_MODELS=1</code> and close other GPU apps.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Fewer jobs than other nodes, everything green</div><div class="ts-l-c"><b>Why:</b> Sortition draws among every eligible worker serving that model. More workers online means a smaller share. Reputation score does not raise your draw.</div><div class="ts-l-f"><b>Fix:</b> No node setting fixes this. Serving the most-requested model (<code>llama3-8b</code>) and staying online helps the most.</div></div>
+          <div class="ts-l"><div class="ts-l-s"><code>removeSupportedModel</code> reverts with <code>ActiveJobsExistForModel</code></div><div class="ts-l-c"><b>Why:</b> Finished jobs for that model are still inside the 24 h dispute window.</div><div class="ts-l-f"><b>Fix:</b> Wait until the window passes, then try again. Nothing is broken.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Offense count above 0 but not suspended</div><div class="ts-l-c"><b>Why:</b> Offenses are recorded even while slash rates are 0. Suspension currently needs a very high offense count.</div><div class="ts-l-f"><b>Fix:</b> Node Check shows your suspended status. Avoid new offenses: keep Docker and Ollama up and stop with <code>docker stop -t 300</code>.</div></div>
+          <div class="ts-l"><div class="ts-l-s">A VPN kill switch is on and the node goes quiet</div><div class="ts-l-c"><b>Why:</b> The worker runs with host networking; a lockdown/kill-switch mode may block its connections.</div><div class="ts-l-f"><b>Fix:</b> Turn lockdown off for the node machine. A VPN is not needed to run a node.</div></div>
+          <div class="ts-l"><div class="ts-l-s">No jobs at all, container running</div><div class="ts-l-c"><b>Why:</b> An older image, or sortition left off. The current image is <code>registry.lightchain.ai/mainnet/worker:latest</code> and its log shows <code>external worker profile: sortition</code> at startup.</div><div class="ts-l-f"><b>Fix:</b> Pull the current image, set <code>SORTITION_ENABLED=true</code>, and recreate the container while idle. Node Check flags both.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Model name missing or slightly different</div><div class="ts-l-c"><b>Why:</b> The chain asks for the exact names <code>llama3-8b</code>, <code>gemma4:e2b</code>, <code>qwen3-vl:8b</code>. <code>llama3-8b</code> uses a dash, and an Ollama update can drop it.</div><div class="ts-l-f"><b>Fix:</b> <code>ollama cp llama3:8b llama3-8b</code>. Every name in <code>SUPPORTED_MODELS</code> must appear exactly in <code>ollama list</code>.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Log shows <code>token repeat limit reached</code></div><div class="ts-l-c"><b>Why:</b> The model got stuck repeating itself and Ollama stopped it. That job fails.</div><div class="ts-l-f"><b>Fix:</b> A few are normal. If it's frequent, it is usually one model on ramble-prone prompts; serving <code>llama3-8b</code> only may reduce it.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Log shows <code>blob tx rejected</code> or a blob submit failure</div><div class="ts-l-c"><b>Why:</b> The transaction that posts the answer was rejected or not mined in time. The worker retries.</div><div class="ts-l-f"><b>Fix:</b> One is not a problem. If they repeat, check the gas balance and the RPC speed in Node Check.</div></div>
+          <div class="ts-l"><div class="ts-l-s">The worker website says offline, or a job says Pending</div><div class="ts-l-c"><b>Why:</b> Website labels can be wrong. Since 26 Oct 2026 timed-out jobs are stored as acknowledged, so Pending does not mean open.</div><div class="ts-l-f"><b>Fix:</b> Trust the chain: registered, staked, not suspended, and the in-flight count. Never deregister to fix a label.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Thinking about the old toolkit installer</div><div class="ts-l-c"><b>Why:</b> It deletes a container named <code>lightchain-worker</code> — your running worker.</div><div class="ts-l-f"><b>Fix:</b> Don't run it. Use this guide or the official Rails installer.</div></div>
+          <div class="ts-l"><div class="ts-l-s">Building an app: <code>/api/sessions/select</code> returns 401</div><div class="ts-l-c"><b>Why:</b> The chat API moved to sortition sessions; the old select path is closed.</div><div class="ts-l-f"><b>Fix:</b> Use <code>POST /api/sessions/sortition/request</code>. This is an app-side change, not a node problem.</div></div>
+        </div>
       </div>
 
       <div class="callout tip" style="margin-top:20px">
@@ -1612,6 +1702,7 @@ curl http://localhost:11434/api/tags | python3 -m json.tool</pre></div></div>
 
       <div class="step-nav">
         <button class="btn btn-ghost" onclick="goTo(14)">← FAQ</button>
+        <button class="btn btn-ghost" onclick="goTo(17)">🩺 Node Check</button>
         <button class="btn btn-primary" onclick="goTo(0)">Back to Start</button>
       </div>
     </div>
@@ -1714,6 +1805,64 @@ journalctl -u lightchain-worker -f</pre></div>
       </div>
     </div>
 
+    <!-- STEP 17: NODE CHECK (2026-12-03) — report is scored in the browser, never uploaded -->
+    <div class="step" id="step-17" data-fit="custom">
+      <div class="step-header">
+        <div class="step-phase">Ongoing · Node Check</div>
+        <div class="step-title">Node Check — find what's wrong with your node</div>
+        <div class="step-desc">Run one read-only command on your node, paste the report, and get a plain-English scorecard. <strong style="color:var(--green)">Your report never leaves your browser. Only the chain lookup asks the public Lightchain network about your public address.</strong></div>
+      </div>
+
+      <div class="nc-col">
+        <div class="card">
+          <div class="card-title">1 · Run the check on your node</div>
+          <div class="code-block">
+            <div class="code-header"><span class="code-label">terminal — read-only, no sudo</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <div class="code-content"><pre>curl -fsSLO https://orcanode.win/node-check.sh
+less node-check.sh   # read it first (q to quit)
+bash node-check.sh</pre></div>
+          </div>
+          <p class="nc-note">It only looks: Docker, GPU, Ollama, disk, memory, the worker and its log. Keys, seed words, passwords and IP addresses are blanked before anything prints. Add <code>--logs</code> for the last 20 warning lines.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">2 · Paste the report</div>
+          <textarea id="ncReport" class="nc-area" spellcheck="false" placeholder="CHECK report_time=…&#10;CHECK docker_running=yes&#10;…"></textarea>
+          <div class="nc-btns">
+            <button class="btn btn-primary" type="button" onclick="ncRun()">Check my node</button>
+            <button class="btn btn-ghost" type="button" onclick="ncSave()">Save report</button>
+            <button class="btn btn-ghost" type="button" onclick="ncClear()">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="nc-col">
+        <div class="card nc-score-card">
+          <div class="card-title">Scorecard <span id="ncSummary" class="nc-summary"></span></div>
+          <div id="ncScore" class="nc-score"><p class="nc-note">Paste a report and press <strong>Check my node</strong>. Red items come first, each with the fix.</p></div>
+        </div>
+      </div>
+
+      <div class="nc-col">
+        <div class="card">
+          <div class="card-title">3 · Chain status</div>
+          <div class="nc-row"><input id="ncAddr" class="nc-input" placeholder="0x… worker address (filled from the report)" spellcheck="false"><button class="btn btn-ghost" type="button" onclick="ncChain()">Look up</button></div>
+          <div id="ncChainOut" class="nc-chain"></div>
+          <p class="nc-note">Not suspended is normal — auto-suspension is effectively off (offense threshold 1,000,000), so this doesn't prove your node is healthy. The checks on this page explain a quiet node.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">4 · Compare with an earlier report</div>
+          <textarea id="ncPrev" class="nc-area nc-area-sm" spellcheck="false" placeholder="Paste an older report (for example, from before a reboot)"></textarea>
+          <div class="nc-btns"><button class="btn btn-ghost" type="button" onclick="ncCompare()">Show what changed</button></div>
+          <div id="ncDiff" class="nc-diff"></div>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn btn-ghost" onclick="goTo(15)">← Troubleshoot</button>
+        <button class="btn btn-primary" onclick="goTo(12)">Health Checks</button>
+      </div>
+    </div>
+
   </div><!-- end main -->
 </div><!-- end layout -->
 
@@ -1809,7 +1958,7 @@ journalctl -u lightchain-worker -f</pre></div>
     currentStep = n;
     document.getElementById('step-' + currentStep).classList.add('active');
     document.getElementById('nav-' + currentStep).classList.add('active');
-    const pct = (currentStep / totalSteps) * 100;
+    const pct = Math.min(100, (currentStep / totalSteps) * 100);
     document.getElementById('progress').style.width = pct + '%';
     window.scrollTo({ top: 0, behavior: 'smooth' });
     requestAnimationFrame(() => fitStep(n));
@@ -1825,7 +1974,7 @@ journalctl -u lightchain-worker -f</pre></div>
     const s = document.getElementById('step-' + n);
     if (!s || n === 0 || innerWidth < 1100) return;
     const room = () => innerHeight - s.getBoundingClientRect().top - 46;
-    if (s.dataset.fit === 'tabbed') { return; }
+    if (s.dataset.fit === 'tabbed' || s.dataset.fit === 'custom') { return; }
     s.classList.remove('fit-cols-4');
     if (s.scrollHeight <= room() && s.getBoundingClientRect().height <= room()) return;
     s.classList.add('fit-cols-4');
@@ -2548,6 +2697,143 @@ echo "$PASS passed, $FAIL failed"
     messages.scrollTop = messages.scrollHeight;
     await _sendQuestion(msg);
   }
+
+  // ===== NODE CHECK (step 17, 2026-12-03) =====
+  // The pasted report is parsed and scored right here in the browser.
+  // It is never uploaded. Only ncChain() talks to the network: it asks the
+  // public Lightchain RPC about the PUBLIC worker address.
+  const NC_RPC = 'https://rpc.mainnet.lightchain.ai';
+  const NC_REGISTRY = '0x0000000000000000000000000000000000001002';
+  function ncParse(text) {
+    const m = {};
+    (text || '').split('\n').forEach(l => { const r = l.trim().match(/^CHECK ([a-z0-9_]+)=(.*)$/); if (r) m[r[1]] = r[2].trim(); });
+    return m;
+  }
+  const ncNum = v => { const n = parseFloat(v); return isNaN(n) ? null : n; };
+  // Each rule: [key, label, fn(value, all) -> [level, fix]]  level: g / a / r / null (skip)
+  const NC_RULES = [
+    ['worker_type', 'Worker found', v => v === 'none' ? ['r', 'No worker named lightchain-worker was found (not as a Docker container, not as a service). Finish Step 11, or the Official Rails installer.'] : ['g']],
+    ['docker_running', 'Docker running', (v, a) => a.worker_type === 'systemd' ? null : v === 'yes' ? ['g'] : ['r', 'Docker is not running or your user can\'t use it. Run: sudo systemctl start docker, then sudo usermod -aG docker $USER and log out and back in.']],
+    ['worker_container_up', 'Worker container', v => v === 'yes' ? ['g'] : v === 'not-found' ? null : ['r', 'The container exists but is not running (' + v + '). Run: docker start lightchain-worker, then docker logs --tail 50 lightchain-worker to see why it stopped.']],
+    ['worker_service_active', 'Worker service', v => v === 'active' ? ['g'] : ['r', 'The service is ' + v + '. Run: systemctl status lightchain-worker and journalctl -u lightchain-worker -n 50.']],
+    ['worker_restarts', 'Restarts', v => { const n = ncNum(v); if (n === null) return null; return n > 10 ? ['r', 'It keeps restarting — a crash loop. Read the last log lines (run the check with --logs).'] : n > 2 ? ['a', 'A few restarts. Usually a reboot or a Docker update; if it keeps climbing, read the log.'] : ['g']; }],
+    ['worker_uptime_min', 'Uptime', v => { const n = ncNum(v); if (n === null) return null; return n < 10 ? ['a', 'Started under 10 minutes ago. Give sortition time before judging job counts.'] : ['g']; }],
+    ['worker_image', 'Worker image', v => /^registry\.lightchain\.ai\/mainnet\/worker:latest$/.test(v) ? ['g'] : ['r', 'The image is ' + v + ', not registry.lightchain.ai/mainnet/worker:latest. An older image gets no jobs. Pull the current image and recreate the container while idle.']],
+    ['sortition_profile_seen', 'Sortition profile in log', v => v === 'yes' ? ['g'] : ['r', 'The log does not show the external sortition profile. No jobs will come. Use the current image with SORTITION_ENABLED=true, then recreate the container.']],
+    ['cfg_sortition_enabled', 'Sortition on', v => v === 'true' ? ['g'] : ['r', 'SORTITION_ENABLED is not true, so no jobs will come. Current workers get jobs by sortition. Set SORTITION_ENABLED=true in your env file and recreate the container (a restart does not reload the env file).']],
+    ['cfg_chain_id', 'Chain ID', v => v === '9200' ? ['g'] : ['r', 'CHAIN_ID is ' + v + '. Mainnet is 9200.']],
+    ['cfg_supported_models', 'Models offered', (v, a) => { const vr = ncNum(a.vram_total_mb); if (vr !== null && vr <= 16384 && /(70b|120b|32b|26b|glm-4\.7-flash)/i.test(v)) return ['r', 'SUPPORTED_MODELS lists a big model on a ' + (vr / 1024).toFixed(0) + ' GB card. It won\'t fit, and those jobs will fail. Serve small models only (llama3-8b, gemma4:e2b) and recreate the container.']; return /(^|,)llama3-8b(,|$)/.test(v) ? ['g'] : ['a', 'SUPPORTED_MODELS does not include llama3-8b (dash, not colon). Most jobs are for llama3-8b.']; }],
+    ['gpu_name', 'GPU', v => v === 'none-found' ? ['r', 'No NVIDIA GPU found (nvidia-smi missing). Install the NVIDIA driver — see Step 2.'] : v === 'nvidia-smi-error' ? ['r', 'nvidia-smi fails. The driver is broken or needs a reboot after an update.'] : ['g']],
+    ['vram_total_mb', 'VRAM', v => { const n = ncNum(v); if (n === null) return null; return n < 7500 ? ['r', 'Under 8 GB of VRAM. llama3-8b needs 8 GB or more.'] : ['g']; }],
+    ['vram_free_mb', 'VRAM free', v => { const n = ncNum(v); if (n === null) return null; return n < 500 ? ['a', 'GPU memory is almost full. A loaded model uses a lot (that\'s normal), but check nothing else (games, ComfyUI, a second model) is holding it.'] : ['g']; }],
+    ['ram_total_gb', 'System RAM', v => { const n = ncNum(v); if (n === null) return null; return n < 15 ? ['a', 'Under 16 GB of RAM. It can work, but it\'s tight with Ollama loaded.'] : ['g']; }],
+    ['disk_free_gb', 'Disk free', v => { const n = ncNum(v); if (n === null) return null; return n < 20 ? ['r', 'Only ' + n + ' GB free on /. Docker logs and models fill it up and the worker can stall. Free space safely: docker image prune (old unused images), sudo journalctl --vacuum-size=500M (old system logs), and clear your Downloads folder.'] : n < 60 ? ['a', n + ' GB free. Fine for now; the official installer wants 60 GB.'] : ['g']; }],
+    ['ollama_up', 'Ollama running', v => v === 'yes' ? ['g'] : ['r', 'Ollama is not answering on 127.0.0.1:11434. Run: systemctl status ollama, then sudo systemctl restart ollama.']],
+    ['model_llama3_8b_present', 'llama3-8b name', (v, a) => v === 'yes' ? ['g'] : a.model_llama3_base_present === 'yes' ? ['r', 'llama3-8b (dash) is missing but llama3:8b is there. The chain needs the exact name, so copy it: ollama cp llama3:8b llama3-8b'] : ['r', 'llama3-8b is missing, so the worker can\'t find its model. Run: ollama pull llama3:8b && ollama cp llama3:8b llama3-8b']],
+    ['model_gemma4_e2b_present', 'gemma4:e2b name', (v, a) => /(^|,)gemma4:e2b(,|$)/.test(a.cfg_supported_models || '') ? (v === 'yes' ? ['g'] : ['r', 'SUPPORTED_MODELS lists gemma4:e2b but Ollama doesn\'t have that exact name. Run: ollama pull gemma4:e2b']) : null],
+    ['model_qwen3_vl_8b_present', 'qwen3-vl:8b name', (v, a) => /(^|,)qwen3-vl:8b(,|$)/.test(a.cfg_supported_models || '') ? (v === 'yes' ? ['g'] : ['r', 'SUPPORTED_MODELS lists qwen3-vl:8b but Ollama doesn\'t have that exact name. Run: ollama pull qwen3-vl:8b']) : null],
+    ['ollama_models_loaded', 'Models loaded now', v => { const n = ncNum(v); if (n === null) return null; return n > 1 ? ['a', n + ' models are loaded on the GPU at once. They compete for memory and jobs can miss the 120-second limit. Set OLLAMA_MAX_LOADED_MODELS=1.'] : ['g']; }],
+    ['gpu_other_heavy', 'Other GPU apps', (v, a) => { const n = ncNum(v); if (n === null) return null; return n > 0 ? ['a', n + ' other program(s) are using 1 GB+ of GPU memory (games, ComfyUI, another AI app). They squeeze the model and jobs can miss the 120-second limit. Close them while the node works.'] : ['g']; }],
+    ['rpc_reachable', 'Chain RPC', v => v === 'yes' ? ['g'] : ['r', 'This machine can\'t reach rpc.mainnet.lightchain.ai. Check the internet connection, VPN or firewall.']],
+    ['rpc_ms', 'RPC speed', v => { const n = ncNum(v); if (n === null) return null; return n > 2000 ? ['a', 'The chain RPC answered slowly (' + n + ' ms). Slow answers can make the node miss its turn.'] : ['g']; }],
+    ['rpc_timeouts_24h', 'RPC hiccups (24h)', v => { const n = ncNum(v); if (n === null) return null; return n > 20 ? ['a', n + ' RPC timeouts in 24h. When the eligibility check times out the node is skipped for that draw. Usually the network or the public RPC, not your container — a restart won\'t fix it.'] : ['g']; }],
+    ['empty_thinking_24h', 'Blank "thinking only" answers', v => { const n = ncNum(v); if (n === null) return null; return n > 0 ? ['a', n + ' answers in 24h came back as hidden thinking with no visible text (thinking models like qwen3-vl:8b do this). An empty answer is a failed job, and raising the context does not fix it. Each one can sit Acknowledged until the keeper\'s settleStuckJob, about 48 h after the deadline; a restart does not finish it. Never call claimTimeout (it records an offense) and never paste the thinking into the answer. If you can\'t watch the node, drop the thinking model from SUPPORTED_MODELS.'] : ['g']; }],
+    ['deadline_miss_24h', 'Late completions', v => { const n = ncNum(v); if (n === null) return null; return n > 0 ? ['a', n + ' jobs answered but settled too late for the on-chain deadline. They stay Acknowledged until the keeper\'s settleStuckJob, about 48 h after the deadline. Don\'t restart the container and never call claimTimeout. Keep one model loaded and other apps off the GPU so answers land inside 120 seconds.'] : ['g']; }],
+    ['deadline_clamped_24h', 'Short time windows', v => { const n = ncNum(v); if (n === null) return null; return n > 30 ? ['a', n + ' jobs arrived with little time left. Keep one model loaded and warm (OLLAMA_MAX_LOADED_MODELS=1, OLLAMA_KEEP_ALIVE=5m) and keep other apps off the GPU.'] : ['g']; }],
+    ['nonce_errors_24h', 'Transaction collisions', v => { const n = ncNum(v); if (n === null) return null; return n > 2 ? ['a', n + ' "nonce too low" errors (one now and then is normal and not a dead node; the worker resends). Two transactions from the worker account raced — this may happen if you send your own transactions from the worker wallet while it runs. Don\'t abandon a job that was actually answered.'] : ['g']; }],
+    ['repeat_abort_24h', 'Repeat aborts', v => { const n = ncNum(v); if (n === null) return null; return n > 2 ? ['a', n + ' jobs hit "token repeat limit reached" — the model got stuck repeating itself, Ollama stopped it, and the job failed. Usually ramble-prone prompts on one model; serving llama3-8b only may reduce it.'] : ['g']; }],
+    ['blob_submit_fail_24h', 'Answer posting failures', v => { const n = ncNum(v); if (n === null) return null; return n > 2 ? ['a', n + ' times the transaction that posts the answer (the blob) was rejected or not mined. The worker retries, but repeats can make jobs late. Check the gas balance and RPC speed.'] : ['g']; }],
+    ['gateway_auths_24h', 'Gateway reconnects', v => { const n = ncNum(v); if (n === null) return null; return n > 60 ? ['a', 'The gateway link re-authenticated ' + n + ' times in 24h. Usually an unstable connection. Sortition still needs the RPC, so check Node Check\'s RPC speed too.'] : ['g']; }],
+    ['claims_24h', 'Sessions claimed (24h)', (v, a) => { const n = ncNum(v); if (n === null) return null; const d = ncNum(a.jobs_completed_24h); return n > 5 && d === 0 ? ['r', 'The node claimed ' + n + ' sessions but finished none. Jobs are failing after the claim — run the check with --logs and look at the Lessons card in Troubleshooting.'] : ['g']; }],
+    ['cfg_ollama_max_loaded_models', 'Models loaded at once', (v, a) => { const n = ncNum(v), vr = ncNum(a.vram_total_mb); if (n === null || vr === null) return null; return n > 1 && vr <= 16384 ? ['a', 'OLLAMA_MAX_LOADED_MODELS is ' + n + ' on a ' + (vr / 1024).toFixed(0) + ' GB card. Two models at once may push one off the GPU and jobs time out. Set it to 1.'] : ['g']; }],
+    ['cast_installed', 'cast (Foundry)', v => v === 'yes' ? ['g'] : ['a', 'cast is not installed. You only need it for the on-chain commands in Health Checks. See Step 3.']],
+    ['jobs_completed_24h', 'Jobs done (24h)', (v, a) => { const n = ncNum(v); if (n === null) return null; const f = ncNum(a.jobs_failed_24h) || 0; if (n === 0) return ['a', 'No finished jobs in 24h. Sortition is random and demand varies, so a quiet day can be normal — but check the red items above and the chain status.']; if (f > 0 && f / (n + f) > 0.2) return ['a', f + ' failed vs ' + n + ' done. Run the check with --logs to see why jobs fail.']; return ['g']; }],
+    ['last_job_age_min', 'Last job', v => { if (v === 'none-in-24h') return ['a', 'No finished job in the last 24 hours. See the note under Jobs done.']; const n = ncNum(v); if (n === null) return null; return n > 180 ? ['a', 'Last finished job was ' + Math.round(n / 60) + ' hours ago. Quiet stretches happen; if it lasts, check the chain status and the log.'] : ['g']; }],
+  ];
+  const NC_SHOW = { worker_uptime_min: v => (ncNum(v) >= 120 ? Math.round(ncNum(v) / 60) + ' h' : v + ' min'), vram_total_mb: v => (ncNum(v) / 1024).toFixed(1) + ' GB', vram_free_mb: v => (ncNum(v) / 1024).toFixed(1) + ' GB', disk_free_gb: v => v + ' GB', ram_total_gb: v => v + ' GB', rpc_ms: v => v + ' ms', last_job_age_min: v => (v === 'none-in-24h' ? 'none' : v + ' min ago') };
+  function ncEl(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function ncRun() {
+    const a = ncParse(document.getElementById('ncReport').value);
+    const box = document.getElementById('ncScore'); box.textContent = '';
+    const sum = document.getElementById('ncSummary');
+    if (!Object.keys(a).length) { box.appendChild(ncEl('p', 'nc-note', 'No CHECK lines found. Paste the whole output of node-check.sh.')); sum.textContent = ''; return; }
+    const bad = [], warn = [], good = [];
+    NC_RULES.forEach(([k, label, fn]) => {
+      if (!(k in a)) return;
+      const r = fn(a[k], a); if (!r) return;
+      const shown = NC_SHOW[k] ? NC_SHOW[k](a[k]) : a[k];
+      (r[0] === 'r' ? bad : r[0] === 'a' ? warn : good).push({ label, shown, fix: r[1] });
+    });
+    // One fix open at a time keeps the page on one screen; click an item to see its fix.
+    const items = [];
+    [[bad, 'red'], [warn, 'amber']].forEach(([list, cls]) => list.forEach(it => {
+      const d = ncEl('div', 'nc-item ' + cls); d.appendChild(ncEl('b', null, (cls === 'red' ? '✖ ' : '▲ ') + it.label)); d.appendChild(ncEl('span', 'nc-val', it.shown));
+      d.appendChild(ncEl('div', 'nc-fix', it.fix)); box.appendChild(d); items.push(d);
+      d.onclick = () => { items.forEach(x => x !== d && x.classList.remove('open')); d.classList.toggle('open'); };
+    }));
+    box.classList.toggle('many', items.length > 6);
+    if (items.length) { items[0].classList.add('open'); if (items.length > 1) box.insertBefore(ncEl('div', 'nc-note', 'Click an item to see its fix.'), box.firstChild); }
+    if (good.length) {
+      box.appendChild(ncEl('div', 'nc-note', bad.length || warn.length ? 'Looks fine:' : 'Everything checked looks fine:'));
+      const g = ncEl('div', 'nc-greens');
+      good.forEach(it => { const c = ncEl('span', 'nc-chip', '✓ ' + it.label); if (it.shown && !['yes', 'true', 'docker', 'systemd', 'active'].includes(it.shown) && it.shown.length < 28) c.appendChild(ncEl('span', null, it.shown)); g.appendChild(c); });
+      box.appendChild(g);
+    }
+    const logs = (document.getElementById('ncReport').value.match(/^LOG /gm) || []).length;
+    if (logs) box.appendChild(ncEl('div', 'nc-note', logs + ' log lines included — read them in the report box. They stay in your browser.'));
+    sum.textContent = bad.length + ' red · ' + warn.length + ' to watch · ' + good.length + ' fine';
+    sum.style.color = bad.length ? 'var(--red)' : warn.length ? 'var(--orange)' : 'var(--green)';
+    if (a.worker_address && /^0x[0-9a-fA-F]{40}$/.test(a.worker_address)) { document.getElementById('ncAddr').value = a.worker_address; ncChain(); }
+  }
+  function ncSave() {
+    const t = document.getElementById('ncReport').value.trim();
+    if (!t) return;
+    const ts = (ncParse(t).report_time || new Date().toISOString()).slice(0, 16).replace(/[:T]/g, '-');
+    const url = URL.createObjectURL(new Blob([t + '\n'], { type: 'text/plain' }));
+    const link = document.createElement('a'); link.href = url; link.download = 'node-check-' + ts + '.txt'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function ncClear() { ['ncReport', 'ncPrev'].forEach(id => document.getElementById(id).value = ''); ['ncScore', 'ncChainOut', 'ncDiff', 'ncSummary'].forEach(id => document.getElementById(id).textContent = ''); }
+  function ncCompare() {
+    const now = ncParse(document.getElementById('ncReport').value), old = ncParse(document.getElementById('ncPrev').value);
+    const out = document.getElementById('ncDiff'); out.textContent = '';
+    if (!Object.keys(now).length || !Object.keys(old).length) { out.appendChild(ncEl('div', 'nc-note', 'Paste the new report in box 2 and the older one here.')); return; }
+    const skip = new Set(['report_time']);
+    const keys = [...new Set([...Object.keys(old), ...Object.keys(now)])].filter(k => !skip.has(k) && old[k] !== now[k]);
+    out.appendChild(ncEl('div', 'nc-note', 'From ' + (old.report_time || 'older report') + ' to ' + (now.report_time || 'new report') + ': ' + (keys.length ? keys.length + ' changed' : 'nothing changed')));
+    keys.slice(0, 14).forEach(k => { const d = ncEl('div'); d.appendChild(ncEl('span', 'nc-dk', k + ' ')); d.appendChild(document.createTextNode((old[k] ?? '—') + ' → ' + (now[k] ?? '—'))); out.appendChild(d); });
+    if (keys.length > 14) out.appendChild(ncEl('div', 'nc-note', '…and ' + (keys.length - 14) + ' more.'));
+  }
+  async function ncCall(data) {
+    const r = await fetch(NC_RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: NC_REGISTRY, data }, 'latest'] }) });
+    const j = await r.json(); if (j.error) throw new Error(j.error.message || 'call failed'); return BigInt(j.result);
+  }
+  async function ncChain() {
+    const addr = document.getElementById('ncAddr').value.trim();
+    const out = document.getElementById('ncChainOut'); out.textContent = '';
+    if (!/^0x[0-9a-fA-F]{40}$/.test(addr)) { out.appendChild(ncEl('div', 'warn', 'Enter a worker address: 0x followed by 40 characters.')); return; }
+    out.appendChild(ncEl('div', null, 'Asking the Lightchain network…'));
+    const arg = addr.slice(2).toLowerCase().padStart(64, '0');
+    // Verified on the live WorkerRegistry 2026-12-03 with cast:
+    // isWorkerRegistered 0xe798a7da · getWorkerStake 0x7a55f24d · isWorkerSuspended 0x2808ae43
+    // getSuspendedUntil 0x2368c52c · getOffenseCount 0x3292a1a8
+    try {
+      const [reg, stake, susp, until, off] = await Promise.all(['0xe798a7da', '0x7a55f24d', '0x2808ae43', '0x2368c52c', '0x3292a1a8'].map(s => ncCall(s + arg)));
+      const balR = await fetch(NC_RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'eth_getBalance', params: [addr, 'latest'] }) }).then(r => r.json());
+      out.textContent = '';
+      const line = (cls, t) => out.appendChild(ncEl('div', cls, t));
+      const lcai = x => Number(x / 10n ** 14n) / 1e4;
+      line(reg ? 'ok' : 'bad', reg ? '✓ Registered as a worker' : '✖ Not registered — see Step 10');
+      const st = lcai(stake);
+      line(st >= 50000 ? 'ok' : 'bad', (st >= 50000 ? '✓ ' : '✖ ') + 'Stake ' + st.toLocaleString() + ' LCAI' + (st >= 50000 ? '' : ' — mainnet needs 50,000'));
+      if (susp) line('bad', '✖ Suspended until ' + new Date(Number(until) * 1000).toLocaleString());
+      else line('ok', '✓ Not suspended');
+      line('', 'Offense count ' + off.toString() + ' (no auto-suspension while the offense threshold is 1,000,000)');
+      if (balR && balR.result) { const b = lcai(BigInt(balR.result)); line(b >= 5 ? 'ok' : 'warn', (b >= 5 ? '✓ ' : '▲ ') + 'Gas wallet ' + b.toLocaleString() + ' LCAI' + (b >= 5 ? '' : ' — top up so it can pay for job transactions')); }
+    } catch (e) {
+      out.textContent = ''; out.appendChild(ncEl('div', 'warn', 'Could not reach the Lightchain RPC from this browser (' + e.message + '). Try again in a minute.'));
+    }
+  }
 </script>
 
 <div id="orca-terms-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:9999;align-items:center;justify-content:center;padding:16px;" onclick="if(event.target===this)this.style.display='none'">
@@ -2588,6 +2874,7 @@ echo "$PASS passed, $FAIL failed"
   </div>
 </div>
 <div class="site-foot">
+<button class="nc-topbtn" type="button" onclick="goTo(17)" title="Diagnose your node in your browser">🩺 Node Check</button>
 <div style="text-align:center;padding:16px 0 24px;font-size:12px;">
   <a href="#" onclick="document.getElementById('orca-terms-overlay').style.display='flex';return false;" style="color:#2a4a5f;text-decoration:none;">📋 Terms &amp; Disclaimer</a>
 </div>
