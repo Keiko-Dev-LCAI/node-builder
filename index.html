@@ -181,6 +181,49 @@
 
   /* TIPS */
   .tips-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+
+  /* WELCOME — full-width, no-scroll layout (2026-12-03) */
+  @media (min-width: 1100px) {
+    #step-0.active { max-width: none; margin: 0; display: grid; gap: 12px; align-items: stretch;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      grid-template-areas:
+        "hero stats stats stats"
+        "hero earn earn kit"
+        "compare check tips kit"
+        "rails tip tip kit"; }
+    .main:has(#step-0.active) { padding-top: 14px; }
+    #step-0 > * { margin: 0 !important; }
+    #step-0 > :nth-child(1) { grid-area: hero; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #step-0 > :nth-child(2) { grid-area: stats; }
+    #step-0 > :nth-child(3) { grid-area: earn; }
+    #step-0 > :nth-child(4) { grid-area: compare; }
+    #step-0 > :nth-child(5) { grid-area: rails; }
+    #step-0 > :nth-child(6) { grid-area: tip; }
+    #step-0 > :nth-child(7) { grid-area: check; }
+    #step-0 > :nth-child(8) { grid-area: tips; grid-template-columns: 1fr; gap: 12px; }
+    #step-0 > :nth-child(9) { grid-area: kit; }
+    #step-0 .welcome-hero img { height: 84px !important; margin-bottom: 6px !important; }
+    #step-0 .welcome-title { font-size: 28px; margin-bottom: 4px; }
+    #step-0 .welcome-sub { font-size: 13px; margin: 0 auto 8px; line-height: 1.45; }
+    #step-0 .welcome-steps { font-size: 12px; margin-bottom: 10px; }
+    #step-0 .welcome-start { padding: 12px 20px; font-size: 15px; }
+    #step-0 .card, #step-0 .callout, #step-0 .tip-pill { padding: 12px 14px; font-size: 13px; }
+    #step-0 .card-title { font-size: 14px; margin-bottom: 6px; }
+    #step-0 .card p, #step-0 .card p * { font-size: 13px !important; margin-bottom: 8px !important; line-height: 1.45 !important; }
+    #step-0 .card button { padding: 9px 16px !important; font-size: 13px !important; }
+    #step-0 #networkStats .stat-cell { padding: 8px 10px !important; }
+    #step-0 #rewardEstimator { padding: 10px 14px !important; }
+    #step-0 #rewardEstimator > div:last-child { margin-top: 6px !important; }
+    #step-0 > :nth-child(9) [style*="display:grid"] { gap: 6px !important; margin-bottom: 10px !important; }
+    #step-0 > :nth-child(9) [style*="padding:12px 14px"] { padding: 6px 10px !important; }
+    #step-0 > :nth-child(9) div[style*="font-size:13px"] { font-size: 12px !important; line-height: 1.35; }
+    #step-0 .check-text { font-size: 13px; }
+    #step-0 .step-nav { display: none; }
+    #step-0 > :nth-child(2), #step-0 > :nth-child(3) { align-self: start; }
+    #step-0 > :nth-child(9) { align-self: stretch; overflow: hidden; }
+  }
+  .welcome-steps { font-size: 13px; color: var(--muted); margin: 0 0 12px; line-height: 1.6; }
+  .welcome-start { background: linear-gradient(135deg,#00ff88,#00d4ff); color: #000; border: none; border-radius: 10px; padding: 14px 30px; font-weight: 800; font-size: 17px; cursor: pointer; box-shadow: 0 4px 20px rgba(0,212,255,0.35); }
   .tip-pill { background: rgba(0,212,255,0.07); border: 1px solid rgba(0,212,255,0.2); border-radius: 10px; padding: 12px 14px; font-size: 13px; display: flex; gap: 10px; align-items: flex-start; }
   .tip-pill-icon { font-size: 20px; flex-shrink: 0; }
 
@@ -254,6 +297,8 @@
         <img src="orca-hero.png" style="height:160px;margin-bottom:16px;filter:drop-shadow(0 8px 24px rgba(0,212,255,0.3));mix-blend-mode:luminosity;border-radius:16px" alt="Node Builder">
         <div class="welcome-title">Node in a Day</div>
         <div class="welcome-sub">The only Lightchain worker node guide built by a real node operator — every command tested, every gotcha documented.</div>
+        <div class="welcome-steps">① Check your PC → ② Follow 11 steps (about a day) → ③ Your node earns LCAI</div>
+        <button class="welcome-start" onclick="next()">Start here: Step 1, Hardware →</button>
       </div>
 
       <!-- LIVE NETWORK STATS BAR -->
@@ -316,7 +361,7 @@
 
       <div class="callout tip">
         <div class="callout-icon">💡</div>
-        <div class="callout-body"><strong>What this wizard does</strong>Every command is copy-paste ready. Every common mistake is called out before you hit it. An AI assistant answers your questions in plain English. Built from real experience running a node on Lightchain mainnet.</div>
+        <div class="callout-body"><strong>What this wizard does</strong>Every command is copy-paste ready. Every common mistake is called out before you hit it. Built from real experience running a node on Lightchain mainnet.</div>
       </div>
 
       <div class="card">
@@ -1246,7 +1291,7 @@ cast call $AI_CONFIG_ADDRESS "getSuspensionThreshold()(uint256)" --rpc-url $RPC_
 
       <div class="callout tip">
         <div class="callout-icon">💬</div>
-        <div class="callout-body"><strong>Still have questions?</strong> Hit the "Ask the Wizard" button at the bottom right. The AI assistant is powered by the same Lightchain network you're setting up — ask anything, no question is too basic.</div>
+        <div class="callout-body"><strong>Still have questions?</strong> Check the Beginner's FAQ and Troubleshoot sections in the menu, or ask in the Lightchain Discord. Node runners there are happy to help, and no question is too basic.</div>
       </div>
 
       <div class="step-nav">
@@ -1511,7 +1556,7 @@ curl http://localhost:11434/api/tags | python3 -m json.tool</pre></div></div>
 
       <div class="callout tip" style="margin-top:20px">
         <div class="callout-icon">💬</div>
-        <div class="callout-body"><strong>Still stuck?</strong> Hit "Ask the Wizard" and describe what you're seeing. Paste your log output using the 📋 button — the AI can read it and tell you exactly what's wrong.</div>
+        <div class="callout-body"><strong>Still stuck?</strong> Check the Troubleshoot section in the menu, or ask in the Lightchain Discord and describe what you're seeing. Never share your private key or keystore password.</div>
       </div>
 
       <div class="step-nav">
@@ -2190,8 +2235,9 @@ echo "$PASS passed, $FAIL failed"
       const banner = document.createElement('div');
       banner.id = 'localBanner';
       banner.style.cssText = 'position:fixed;bottom:0;left:0;right:0;background:#1a2a1a;border-top:2px solid var(--green);color:#ccc;font-size:13px;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9999';
-      banner.innerHTML = '<span>The one-click checker and Ask button are not running on this site. Use the steps on this page. Nothing you type is uploaded.</span><button onclick="document.getElementById(\'localBanner\').remove()" style="background:none;border:1px solid #555;color:#aaa;border-radius:4px;padding:3px 10px;cursor:pointer;flex-shrink:0">✕ Dismiss</button>';
+      banner.innerHTML = '<span>The one-click checker is not running on this site. Use the steps on this page. Nothing you type is uploaded.</span><button onclick="document.getElementById(\'localBanner\').remove()" style="background:none;border:1px solid #555;color:#aaa;border-radius:4px;padding:3px 10px;cursor:pointer;flex-shrink:0">✕ Dismiss</button>';
       document.body.appendChild(banner);
+      document.querySelectorAll('.ai-fab, #aiPanel, #compareAskBtn').forEach(function(el){ el.style.display = 'none'; el.setAttribute('aria-hidden','true'); });
     }
   })();
 
