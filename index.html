@@ -598,6 +598,24 @@
         <div class="callout-body"><strong>Ubuntu is the tested environment</strong>The official Docker image and all commands in this guide assume Ubuntu. Windows and macOS may work but are unsupported. If you're on Windows, you can run Ubuntu via WSL2 or dual-boot.</div>
       </div>
 
+      <div class="card" id="windows-wsl">
+        <div class="card-title">🪟 On Windows? Use WSL2</div>
+        <div style="font-size:14px;color:var(--muted);margin-bottom:12px;line-height:1.7">WSL2 runs real Ubuntu inside Windows 10 or 11 and can use your NVIDIA GPU. Do these four things once, then run every later step inside the Ubuntu window. <strong>Not yet tested by us on Windows.</strong></div>
+        <div style="font-size:14px;line-height:1.8;margin-bottom:8px"><strong>1. Install the NVIDIA driver for Windows.</strong> Get the normal Windows driver from nvidia.com. Do not install a Linux NVIDIA driver inside Ubuntu. WSL2 uses the Windows one.</div>
+        <div style="font-size:14px;line-height:1.8;margin-bottom:8px"><strong>2. Install Ubuntu.</strong> Open PowerShell as Administrator, run this, then restart and pick a username and password when Ubuntu opens.</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-label">powershell (admin)</span><button class="copy-btn" onclick="copyCode(this, 'wsl --install -d Ubuntu-24.04')">Copy</button></div>
+          <div class="code-content"><pre>wsl --install -d Ubuntu-24.04</pre></div>
+        </div>
+        <div style="font-size:14px;line-height:1.8;margin-bottom:8px"><strong>3. Check the GPU from Ubuntu.</strong> In the Ubuntu window, this should list your card.</div>
+        <div class="code-block">
+          <div class="code-header"><span class="code-label">ubuntu terminal</span><button class="copy-btn" onclick="copyCode(this, 'nvidia-smi')">Copy</button></div>
+          <div class="code-content"><pre>nvidia-smi</pre></div>
+        </div>
+        <div style="font-size:14px;line-height:1.8;margin-bottom:8px"><strong>4. Follow the rest of this guide inside Ubuntu.</strong> Install Docker and Ollama inside Ubuntu, exactly as Steps 3 and 6 show. If you already use Docker Desktop, turn on Settings → Resources → WSL integration → Ubuntu instead of installing Docker again. Don't also run Ollama for Windows, since both want port 11434.</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.7">Keep the PC from sleeping (Settings → Power → Never), or the node goes offline. After a Windows restart, open Ubuntu once so Docker and the worker start again.</div>
+      </div>
+
       <div class="card">
         <div class="card-title">Download Ubuntu</div>
         <div style="font-size:14px;color:var(--muted);margin-bottom:12px">Download the LTS version — it's the most stable and gets long-term security updates.</div>
@@ -650,6 +668,7 @@
 
       <div class="card">
         <div class="card-title">1. Install NVIDIA Drivers + CUDA</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:10px">On Windows WSL2? Skip this card. Your Windows NVIDIA driver already covers it (see Step 2).</div>
         <div class="code-block">
           <div class="code-header"><span class="code-label">terminal</span><button class="copy-btn" onclick="copyCode(this, 'sudo ubuntu-drivers autoinstall\nsudo reboot')">Copy</button></div>
           <div class="code-content"><pre>sudo ubuntu-drivers autoinstall
@@ -1333,7 +1352,7 @@ cast call $AI_CONFIG_ADDRESS "getSuspensionThreshold()(uint256)" --rpc-url $RPC_
 
       <div class="card">
         <div class="card-title">🪟 Can I use Windows?</div>
-        <p style="color:var(--muted);line-height:1.8">The official setup requires Ubuntu Linux. You can install Ubuntu as your main OS, or set up dual-boot to run Ubuntu alongside Windows (you choose at startup). Running inside a virtual machine (like VirtualBox) is NOT recommended — it can't properly access your GPU. Ubuntu is free to download and install, and it's what Step 2 of this wizard covers.</p>
+        <p style="color:var(--muted);line-height:1.8">The official setup requires Ubuntu Linux. On Windows 10 or 11, the easiest way is WSL2, which runs Ubuntu inside Windows and can use your NVIDIA GPU. Step 2 has a short WSL2 box. You can also install Ubuntu as your main OS or dual-boot. Running inside a virtual machine (like VirtualBox) is NOT recommended — it can't properly access your GPU. Ubuntu is free to download and install, and it's what Step 2 of this wizard covers.</p>
       </div>
 
       <div class="card">
